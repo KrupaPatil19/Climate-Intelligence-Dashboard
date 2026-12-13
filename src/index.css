@@ -1,0 +1,218 @@
+@import "tailwindcss";
+
+/* ══════════════════════════════════════════════════════
+   TAILWIND v4 THEME OVERRIDES
+   Font-size scale: proportional uplift across all sizes
+   Color tokens: sky-blue / cloud-white / deep navy palette
+   ══════════════════════════════════════════════════════ */
+@theme {
+  /* ── Font sizes: every step bumped ~1.5-2px for readability ── */
+  --text-xs:   0.8125rem;   /* 13px  (was 12px)  */
+  --text-sm:   0.9375rem;   /* 15px  (was 14px)  */
+  --text-base: 1.0625rem;   /* 17px  (was 16px)  */
+  --text-lg:   1.1875rem;   /* 19px  (was 18px)  */
+  --text-xl:   1.3125rem;   /* 21px  (was 20px)  */
+  --text-2xl:  1.5625rem;   /* 25px  (was 24px)  */
+  --text-3xl:  1.9375rem;   /* 31px  (was 30px)  */
+  --text-4xl:  2.375rem;    /* 38px  (was 36px)  */
+  --text-5xl:  3rem;        /* 48px  (was 48px — keep) */
+  --text-6xl:  3.75rem;     /* 60px  (keep)      */
+  --text-7xl:  4.5rem;      /* 72px  (keep)      */
+
+  /* ── Climate color palette ── */
+  --color-sky-50:   #f0f9ff;
+  --color-sky-100:  #e0f2fe;
+  --color-sky-200:  #bae6fd;
+  --color-sky-300:  #7dd3fc;
+  --color-sky-400:  #38bdf8;
+  --color-sky-500:  #0ea5e9;
+  --color-sky-600:  #0284c7;
+  --color-sky-700:  #0369a1;
+  --color-sky-800:  #075985;
+  --color-sky-900:  #0c4a6e;
+}
+
+/* ══════════════════════════════════════════════════════
+   CSS CUSTOM PROPERTIES — Climate Design System
+   ══════════════════════════════════════════════════════ */
+:root {
+  color-scheme: dark;
+
+  /* Background sky palette */
+  --sky-top:    #a8cce8;
+  --sky-mid:    #c8e0f0;
+  --sky-white:  #e8f4fb;
+  --sky-bottom: #bdd5e8;
+
+  /* Climate accent colors */
+  --accent-primary:   #00c8e8;   /* main cyan — slightly muted, premium */
+  --accent-teal:      #14b8a6;   /* humidity / cool */
+  --accent-sky:       #38bdf8;   /* wind / rain */
+  --accent-amber:     #f59e0b;   /* warnings / AQI moderate */
+  --accent-rose:      #f43f5e;   /* critical / AQI severe */
+  --accent-emerald:   #10b981;   /* good / healthy */
+  --accent-orange:    #fb923c;   /* temperature high */
+
+  /* Text hierarchy inside glass panels */
+  --text-primary:    #f0f9ff;    /* bright cloud-white for headings */
+  --text-secondary:  #bae6fd;    /* soft sky-blue for subheadings */
+  --text-muted:      #94a3b8;    /* muted slate for labels */
+  --text-subtle:     #64748b;    /* slate for fine print */
+}
+
+/* ══════════════════════════════════════════════════════
+   BODY — Cinematic Natural Sky Background
+   Layered gradient: sky-blue top → cloud-white mid → atmospheric depth
+   ══════════════════════════════════════════════════════ */
+body {
+  background:
+    /* Cloud wisps layer */
+    radial-gradient(ellipse 90% 35% at 15% 20%, rgba(255,255,255,0.60) 0%, transparent 65%),
+    radial-gradient(ellipse 65% 25% at 80% 12%, rgba(255,255,255,0.50) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 20% at 55% 55%, rgba(255,255,255,0.35) 0%, transparent 65%),
+    /* Sky gradient base */
+    linear-gradient(
+      175deg,
+      #99c4e0 0%,
+      #b8d9ee 15%,
+      #cce6f5 30%,
+      #daeef8 45%,
+      #e8f5fc 55%,
+      #d5e9f5 70%,
+      #c0d8ed 85%,
+      #a8c8e2 100%
+    );
+  color: var(--text-primary);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  min-height: 100vh;
+}
+
+/* ══════════════════════════════════════════════════════
+   ARBITRARY SIZE OVERRIDES
+   Tailwind arbitrary values like text-[10px] aren't theme
+   tokens, so we override them directly here.
+   ══════════════════════════════════════════════════════ */
+[class*="text-[8px]"]  { font-size: 10px !important; line-height: 1.5 !important; }
+[class*="text-[9px]"]  { font-size: 11px !important; line-height: 1.5 !important; }
+[class*="text-[10px]"] { font-size: 12.5px !important; line-height: 1.5 !important; }
+[class*="text-[11px]"] { font-size: 13.5px !important; line-height: 1.5 !important; }
+
+/* ══════════════════════════════════════════════════════
+   GLASSMORPHISM — preserved, slightly warmer border tint
+   to harmonise with the sky background
+   ══════════════════════════════════════════════════════ */
+.glass-panel {
+  background: rgba(6, 22, 32, 0.75);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.42), inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+}
+
+.glass-panel-subtle {
+  background: rgba(8, 26, 38, 0.48);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-panel-highlight {
+  background: rgba(10, 34, 48, 0.82);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid rgba(0, 200, 232, 0.32);
+  box-shadow: 0 20px 50px rgba(0, 200, 232, 0.10), inset 0 0 20px rgba(0, 200, 232, 0.04);
+}
+
+.glass-card {
+  background: rgba(9, 29, 42, 0.58);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.32);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card:hover {
+  background: rgba(13, 40, 56, 0.78);
+  border-color: rgba(0, 200, 232, 0.28);
+  transform: translateY(-2px);
+}
+
+.glass-pill {
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* ══════════════════════════════════════════════════════
+   SCROLLBAR
+   ══════════════════════════════════════════════════════ */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: rgba(4, 13, 18, 0.5); }
+::-webkit-scrollbar-thumb { background: rgba(20, 184, 166, 0.35); border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(0, 200, 232, 0.55); }
+
+/* ══════════════════════════════════════════════════════
+   GLOW HELPERS
+   ══════════════════════════════════════════════════════ */
+.glow-cyan  { text-shadow: 0 0 18px rgba(0, 200, 232, 0.65); }
+.glow-teal  { text-shadow: 0 0 18px rgba(20, 184, 166, 0.65); }
+
+/* ══════════════════════════════════════════════════════
+   LEAFLET MAP — dark tile theme preserved
+   ══════════════════════════════════════════════════════ */
+.leaflet-container {
+  background: #06151f !important;
+  font-family: 'Outfit', sans-serif !important;
+  outline: none;
+}
+.leaflet-popup-content-wrapper {
+  background: rgba(9, 29, 39, 0.92) !important;
+  backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(0, 200, 232, 0.25) !important;
+  color: #f0f9ff !important;
+  border-radius: 16px !important;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6) !important;
+}
+.leaflet-popup-tip {
+  background: rgba(9, 29, 39, 0.92) !important;
+  border: 1px solid rgba(0, 200, 232, 0.25) !important;
+}
+
+/* ══════════════════════════════════════════════════════
+   RANGE SLIDER
+   ══════════════════════════════════════════════════════ */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(255, 255, 255, 0.1);
+  height: 6px;
+  border-radius: 9999px;
+  outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(0, 200, 232, 0.65);
+  border: 2px solid #071923;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  box-shadow: 0 0 16px rgba(0, 200, 232, 0.9);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(0, 200, 232, 0.65);
+  border: 2px solid #071923;
+}
