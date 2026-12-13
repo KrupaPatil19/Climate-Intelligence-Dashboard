@@ -11,22 +11,6 @@ interface GlobeSceneProps {
   className?: string;
 }
 
-/** Fallback shown while Three.js loads */
-const GlobeFallback: React.FC = () => (
-  <div
-    className="w-full h-full flex items-center justify-center"
-    style={{
-      background: 'radial-gradient(circle at 40% 35%, #0a3050 0%, #04111f 50%, #020912 100%)',
-      borderRadius: '50%',
-    }}
-  >
-    <div className="text-center">
-      <div className="w-16 h-16 border-2 border-cyan-400/40 border-t-cyan-400 rounded-full animate-spin mx-auto mb-3" />
-      <p className="text-cyan-400/60 text-xs font-mono">Initializing WebGL</p>
-    </div>
-  </div>
-);
-
 /** WebGL not supported fallback */
 const NoWebGLFallback: React.FC = () => (
   <div
